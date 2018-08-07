@@ -58,7 +58,7 @@
 
 * `index` on `name, unique: true`
 
-## `Event Categories`
+## `Event_Categories`
 |Col Name    |Data Type |Details
 |----------------|:--------:|:-------------------------:|
 |id              |integer   | not null, unique, primary
@@ -73,7 +73,7 @@
 * `index` on `category_id`
 * `index` on `[event_id, category_id], unique: true`
 
-## `Event Saves/Bookmark`
+## `Event_Saves`
 |Col Name    |Data Type |Details
 |----------------|:--------:|:-------------------------:|
 |id              |integer   | not null, unique, primary
