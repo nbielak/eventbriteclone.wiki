@@ -25,7 +25,7 @@
 |start_date      |datetime  | not null
 |end_date        |datetime  | not null
 |start_time      |datetime  | not null
-|end_time        |datetime  |
+|end_time        |datetime  | not null
 |user_id         |integer   | not null, idx, foreign key
 |created at      |datetime  | not null
 |updated at      |datetime  | not null
