@@ -8,6 +8,7 @@
 |email           |string    | not null, unique, idx
 |first_name      |string    | not null
 |last_name       |string    | not null
+|img_url         |string    | optional
 |password digest |string    | not null
 |session token   |string    | not null, unique, idx
 |created at      |datetime  | not null
