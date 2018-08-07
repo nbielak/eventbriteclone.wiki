@@ -29,11 +29,6 @@
         userId: 2
       }
     },
-    likes {
-      id: 5,
-      eventId: 1,
-      userId: 2
-    },
     categories {
       id: 1,
       name: "wholesome",
@@ -49,6 +44,15 @@
       eventId: 1,
       userId: 2
     }
+  },
+  ui: {
+    loading: true/false
+  },
+  errors: {
+    login: ["Incorrect username/password combination"],
+  },
+  session: {
+    {currentUserId: 1}
   }
 }
 ```js
