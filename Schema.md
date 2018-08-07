@@ -1,6 +1,6 @@
 # EventBrite Schema
 
-## Users
+## `Users`
 |Col Name    |Data Type |Details
 |----------------|:--------:|:-------------------------:|
 |id              |integer   | not null, unique, primary
@@ -11,17 +11,29 @@
 |created at      |datetime  | not null
 |updated at      |datetime  | not null
 
-## Events
+* `index` on `username, unique: true`
+* `index` on `email, unique: true`
+* `index` on `session_token, unique: true`
+
+## `Events`
 |Col Name    |Data Type |Details
 |----------------|:--------:|:-------------------------:|
 |id              |integer   | not null, unique, primary
 |title           |string    | not null, idx
 |description     |string    | not null
+|location        |string    | not null
+|start_date      |datetime  | not null
+|end_date        |datetime  | not null
+|start_time      |datetime  | not null
+|end_time        |datetime  |
 |user_id         |integer   | not null, idx, foreign key
 |created at      |datetime  | not null
 |updated at      |datetime  | not null
 
-## Tickets
+* `user_id` references `users`
+* `index` on `user_id`
+
+## `Tickets`
 |Col Name    |Data Type |Details
 |----------------|:--------:|:-------------------------:|
 |id              |integer   | not null, unique, primary
@@ -30,16 +42,12 @@
 |created at      |datetime  | not null
 |updated at      |datetime  | not null
 
-## Likes
-|Col Name    |Data Type |Details
-|----------------|:--------:|:-------------------------:|
-|id              |integer   | not null, unique, primary
-|event_id        |integer   | not null, idx, unique, foreign key
-|user_id         |integer   | not null, idx, unique, foreign key
-|created at      |datetime  | not null
-|updated at      |datetime  | not null
+* `index` on `event_id
+* `event_id` references `events`
+* `index` on `user_id`
+* `user_id` references `users`
 
-## Categories
+## `Categories`
 |Col Name    |Data Type |Details
 |----------------|:--------:|:-------------------------:|
 |id              |integer   | not null, unique, primary
@@ -48,7 +56,9 @@
 |created at      |datetime  | not null
 |updated at      |datetime  | not null
 
-## Event Categories
+* `index` on `name, unique: true`
+
+## `Event Categories`
 |Col Name    |Data Type |Details
 |----------------|:--------:|:-------------------------:|
 |id              |integer   | not null, unique, primary
@@ -57,12 +67,24 @@
 |created at      |datetime  | not null
 |updated at      |datetime  | not null
 
+* `event_id` references `Events`
+* `category_id` references `Categories`
+* `index` on `event_id`
+* `index` on `category_id`
+* `index` on `[event_id, category_id], unique: true`
 
-## Event Saves/Bookmark
+## `Event Saves/Bookmark`
 |Col Name    |Data Type |Details
 |----------------|:--------:|:-------------------------:|
 |id              |integer   | not null, unique, primary
 |event_id        |integer   | not null, idx, unique, foreign key
-|category_id     |integer   | not null, idx, unique, foreign key
+|user_id         |integer   | not null, idx, unique, foreign key
 |created at      |datetime  | not null
 |updated at      |datetime  | not null
+
+* `event_id` references `events`
+* `user_id` references `users`
+* `index` on `event_id`
+* `index` on `user_id`
+* `index` on `[event_id, user_id], unique: true`
+
