@@ -41,9 +41,9 @@
 
 * `Root`
   * `App`
-*    `Navbar`
-*    content
-*    `footer`
+    *    `Navbar`
+    *    content
+    *    `footer`
 
 
 
@@ -57,6 +57,9 @@
 * `/feed`
   * `event_index`
     * `event_index_item`
+
+* `/users/:userId1
+   * `UserShowPage`
 
 * `/users/:userId/tickets`
   * `TicketsIndex`
