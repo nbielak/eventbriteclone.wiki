@@ -60,10 +60,10 @@
 
 * `/users/:userId1
    * `UserShowPage`
-   * TicketsIndex
-     *TicketsIndexItem
-   * SavesIndex
-     *SavesIndexItem
+   * `TicketsIndex`
+     * `TicketsIndexItem`
+   * `SavesIndex`
+     * `SavesIndexItem`
 
 
 * `/users/:userId/tickets/:ticketId`
