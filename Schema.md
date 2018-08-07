@@ -6,6 +6,8 @@
 |id              |integer   | not null, unique, primary
 |username        |string    | not null, unique, idx
 |email           |string    | not null, unique, idx
+|first_name      |string    | not null
+|last_name       |string    | not null
 |password digest |string    | not null
 |session token   |string    | not null, unique, idx
 |created at      |datetime  | not null
