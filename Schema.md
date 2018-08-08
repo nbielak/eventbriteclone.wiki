@@ -41,6 +41,7 @@
 |`id`            |integer   | not null, unique, primary
 |`event_id`      |integer   | not null, idx, foreign key
 |`price`         |integer   | not null
+|`quantity`      |integer   | not null
 |`created at`    |datetime  | not null
 |`updated at`    |datetime  | not null
 
